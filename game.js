@@ -59,11 +59,20 @@ function keyAction(id,pid){
   }
   sound.play('tap')
 }
+// Wait for the completed tap before opening a native share sheet or a modal.
+let pendingTap=null;
+canvas.addEventListener('click',()=>{
+  const id=pendingTap;
+  pendingTap=null;
+  if(id&&game?.phase==='result'&&overlay.hidden)keyAction(id)
+});
 function down(pid,x,y){
+  pendingTap=null;
   if(!ready||!overlay.hidden||pointer!==null)return;
   sound.start();
   const b=buttons.find(b=>abs(x-b.x)<=b.w/2&&abs(y-b.y)<=b.h/2);
-  if(b)keyAction(b.id,pid);
+  if(pid!=='key'&&(b?.id==='photo'||b?.id==='share'))pendingTap=b.id;
+  else if(b)keyAction(b.id,pid);
   else if(!paused&&(!game||game.phase==='play'))keyAction('play',pid)
 }
 function up(pid){

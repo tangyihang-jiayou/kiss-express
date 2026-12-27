@@ -53,3 +53,13 @@ for(const hard of [false,true])test('Both a cautious and close dodge route can w
     }
   }
 })
+test('A last-second dodge still leaves the reunion gesture to the player',()=>{
+  const g=new Round(false,1298);
+  g.bonus(52);
+  assert.equal(g.left,2);
+  play(g,()=>true,.5);
+  assert.equal(g.phase,'finish');
+  assert.equal(g.left,1);
+  play(g,()=>false,6);
+  assert.ok(g.win)
+})

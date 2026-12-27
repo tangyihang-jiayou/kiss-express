@@ -54,7 +54,11 @@ class Round {
     this.held=pressed;
   }
   enter(phase){this.phase=phase;this.age=0;this.events(phase)}
-  bonus(n){this.km=Math.min(1313,this.km+n)}
+  bonus(n){
+    // A dodge can bring us close, but the final gesture must start with a kiss.
+    const limit=this.contact?1313:1312;
+    this.km=Math.max(this.km,Math.min(limit,this.km+n))
+  }
   advance(dt){
     this.age+=dt;
     if(this.phase==='finish'){
